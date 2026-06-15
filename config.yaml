@@ -1,0 +1,30 @@
+thresholds:
+  cpu_percent: 80
+  memory_percent: 90
+  disk_percent: 85
+  load_average_5min: 4.0
+  zombie_processes: 0
+
+services:
+  - nginx
+  - postgresql
+
+log_patterns:
+  - "ERROR"
+  - "CRITICAL"
+  - "Out of memory"
+
+alerters:
+  console: true
+  logfile:
+    path: ./alerts.log
+  email:
+    enabled: false
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    from_addr: monitor@example.com
+    to_addr: you@example.com
+    password: ""
+  webhook:
+    enabled: false
+    url: ""
